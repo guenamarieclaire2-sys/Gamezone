@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101329">
+<title>GameZone — Communauté</title>
+<style>
+:root{--bg:#0c1025;--panel:#171d3b;--panel2:#242c53;--line:#ffffff20;--txt:#f8f9ff;--muted:#adb6d8;--cyan:#62e7f5;--purple:#9874ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#30245d 0,transparent 34%),var(--bg);color:var(--txt);font:16px system-ui,Segoe UI,sans-serif}
+header{position:sticky;top:0;background:#0c1025ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:3;padding:14px max(16px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:1.4rem;font-weight:950}.logo span{color:var(--cyan)}nav{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1050px;margin:auto;padding:25px 16px 55px}
+button,input,select{font:inherit}button{background:linear-gradient(110deg,#8058ed,#586de9);border:0;color:white;padding:10px 14px;border-radius:12px;font-weight:750;cursor:pointer}button.alt{background:var(--panel2);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+h1{font-size:clamp(2rem,5vw,3rem);margin:6px 0}h2{margin:0 0 14px}.muted{color:var(--muted);line-height:1.5}.eyebrow{color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:.75rem;font-weight:850}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:19px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel2);padding:13px;border-radius:14px}.stat strong{font-size:1.4rem;display:block}.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.avatar{font-size:2rem;min-height:66px;background:var(--panel2);border:2px solid transparent;border-radius:15px}.avatar.selected{border-color:var(--cyan);background:#24445a}
+.field{display:grid;gap:6px;margin:12px 0}.field input{padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e1430;color:white;width:100%}
+.profile-top{display:flex;gap:15px;align-items:center}.big-avatar{width:84px;height:84px;border-radius:22px;background:var(--panel2);display:grid;place-items:center;font-size:3rem;overflow:hidden;flex:none}.big-avatar img{width:100%;height:100%;object-fit:cover}
+.progress{height:10px;background:#0b1027;border-radius:99px;overflow:hidden;margin:8px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.tag{font-size:.8rem;padding:5px 9px;background:#ffffff12;border-radius:99px;color:#d9e1ff}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.85rem}
+.note{background:#342b19;color:#ffe8a7;padding:12px;border-radius:12px;line-height:1.5;font-size:.9rem}
+.hidden{display:none!important}.friends{display:grid;gap:9px}.friend{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);padding:11px;border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:.83rem;margin-top:25px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.avatar-grid{grid-template-columns:repeat(4,1fr)}header{align-items:flex-start}}
+</style></head>
+<body>
+<header><div class="logo">🎮 GAME<span>ZONE</span></div><nav><button class="alt" onclick="show('dashboard')">Accueil</button><button class="alt" onclick="show('profile')">Mon profil</button><button class="alt" onclick="show('friends')">Amis & défis</button><button class="alt" onclick="toggleLang()" id="lang">EN</button></nav></header>
+<main>
+<section id="dashboard">
+ <div class="eyebrow">PLAY • LEARN • CHALLENGE</div><h1>Bienvenue dans GameZone !</h1><p class="muted">Ta zone de mini-jeux, de progression et de défis amicaux.</p>
+ <div class="grid">
+  <div class="panel"><div class="profile-top"><div class="big-avatar" id="dashAvatar">🦊</div><div><div class="eyebrow">TON PROFIL</div><h2 id="dashName">Joueur invité</h2><span class="tag" id="dashLevel">Niveau 1 · Débutant</span></div></div><div class="stats" style="margin-top:18px"><div class="stat"><span class="muted">Points</span><strong id="points">0</strong></div><div class="stat"><span class="muted">Défis</span><strong>0</strong></div><div class="stat"><span class="muted">Badges</span><strong>0</strong></div></div><button style="margin-top:14px" onclick="show('profile')">Personnaliser mon profil</button></div>
+  <div class="panel"><h2>Progression</h2><div class="row between"><span class="muted">Débutant</span><b id="progressLabel">0 / 100 XP</b></div><div class="progress"><span id="progressBar"></span></div><p class="muted">Joue aux mini-jeux pour gagner des points de démonstration.</p><button class="alt" onclick="addDemoPoints()">Simuler une partie (+10)</button></div>
+ </div>
+ <div class="panel"><div class="row between"><h2>Classement — aperçu</h2><span class="tag">Exemple</span></div><table><thead><tr><th>#</th><th>Joueur</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>⭐ PixelMaster</td><td>240</td></tr><tr><td>2</td><td>🚀 NovaPlay</td><td>180</td></tr><tr><td>3</td><td id="rankName">🦊 Joueur invité</td><td id="rankPoints">0</td></tr></tbody></table></div>
+</section>
+<section id="profile" class="hidden">
+ <div class="eyebrow">PERSONNALISATION</div><h1>Mon profil</h1><p class="muted">Choisis un pseudo et un avatar. Tu pourras ajouter une photo plus tard, si tu le souhaites.</p>
+ <div class="panel"><label class="field">Pseudo public<input id="nickname" maxlength="20" minlength="3" placeholder="Ex. PixelPlayer"></label><h2>Choisis ton avatar</h2><div class="avatar-grid" id="avatars"></div><div class="row" style="margin-top:16px"><button onclick="saveProfile()">Enregistrer sur cet appareil</button><button class="alt" onclick="resetProfile()">Réinitialiser</button></div><p id="profileMsg" class="muted" aria-live="polite"></p></div>
+ <div class="note">Confidentialité : n'utilise pas ton nom complet, ton adresse, ton école ou d'autres informations personnelles comme pseudo. Cette version conserve le pseudo et l'avatar uniquement dans ce navigateur.</div>
+</section>
+<section id="friends" class="hidden">
+ <div class="eyebrow">JOUER ENSEMBLE</div><h1>Amis & défis</h1><p class="muted">Voici la maquette de la future communauté GameZone.</p>
+ <div class="grid"><div class="panel"><h2>Mes amis</h2><div class="friends"><div class="friend"><span>🦉 QuizOwl</span><span class="tag">En ligne · démo</span></div><div class="friend"><span>🐯 TigerPlay</span><span class="tag">Hors ligne · démo</span></div></div><p class="muted">Les demandes d'amis et la recherche de joueurs seront connectées au serveur plus tard.</p></div>
+ <div class="panel"><h2>Défis amicaux</h2><p class="muted">Lance un défi de quiz ou de mémoire à un ami.</p><button onclick="alert('Les défis en ligne seront activés après la connexion du serveur.')">Créer un défi (aperçu)</button></div></div>
+ <div class="note">Les amis, défis et classements affichés ici sont des exemples. Ils ne représentent pas de vrais joueurs et ne sont pas synchronisés entre appareils.</div>
+</section>
+<footer>GameZone · Prototype V3 · Les données de ce prototype restent sur cet appareil.</footer>
+</main>
+<script>
+const avatars=["🦊","🐼","🐯","🦉","🐸","🐙","🐲","🦄","🤖","👾","🐵","🐧"];
+let chosen="🦊",points=0,lang="fr";
+function show(id){["dashboard","profile","friends"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));if(id==="profile")document.getElementById("nickname").value=localStorage.getItem("gz_nick")||"";window.scrollTo({top:0,behavior:"smooth"})}
+function buildAvatars(){let box=document.getElementById("avatars");box.innerHTML="";avatars.forEach(a=>{let b=document.createElement("button");b.className="avatar"+(a===chosen?" selected":"");b.textContent=a;b.onclick=()=>{chosen=a;buildAvatars()};box.appendChild(b)})}
+function render(){let nick=localStorage.getItem("gz_nick")||"Joueur invité";chosen=localStorage.getItem("gz_avatar")||"🦊";points=Number(localStorage.getItem("gz_points")||0);document.getElementById("dashName").textContent=nick;document.getElementById("dashAvatar").textContent=chosen;document.getElementById("rankName").textContent=chosen+" "+nick;document.getElementById("points").textContent=points;document.getElementById("rankPoints").textContent=points;let xp=points%100;document.getElementById("progressLabel").textContent=xp+" / 100 XP";document.getElementById("progressBar").style.width=xp+"%";document.getElementById("dashLevel").textContent="Niveau "+(Math.floor(points/100)+1)+" · "+(points>=400?"Légende":points>=300?"Expert":points>=200?"Champion":points>=100?"Explorateur":"Débutant");buildAvatars()}
+function saveProfile(){let n=document.getElementById("nickname").value.trim();if(n.length<3){document.getElementById("profileMsg").textContent="Le pseudo doit contenir au moins 3 caractères.";return}localStorage.setItem("gz_nick",n);localStorage.setItem("gz_avatar",chosen);document.getElementById("profileMsg").textContent="Profil de démonstration enregistré sur cet appareil.";render()}
+function resetProfile(){localStorage.removeItem("gz_nick");localStorage.removeItem("gz_avatar");document.getElementById("nickname").value="";chosen="🦊";render();document.getElementById("profileMsg").textContent="Profil réinitialisé."}
+function addDemoPoints(){points+=10;localStorage.setItem("gz_points",points);render()}
+function toggleLang(){lang=lang==="fr"?"en":"fr";document.getElementById("lang").textContent=lang==="fr"?"EN":"FR";alert(lang==="en"?"English interface translation will be completed in the next iteration.":"Aperçu français.");}
+render();
+</script></body></html>
